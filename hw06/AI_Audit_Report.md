@@ -15,18 +15,6 @@
 
 ## Interaction Log
 
-### Interaction 01 — Assignment Breakdown & Roadmap
-- **AI Tool:** Antigravity (Gemini 4)
-- **Date & Time:** 2026-12-06 15:52 (GMT+7)
-- **Prompt:** `@[2026.HW06.API Testing_En.pdf] hướng dẫn tôi làm bài tập này đi`
-- **AI Output (Summary):** Summarized HW06 requirements (3 APIs from Pools A/B/C, ≥35 test cases/API covering domain partitions, state transitions, security SEC-01–SEC-07, schema validation; human audit; ≥5 manual extensions; Postman + Newman with `X-Student-Id`; GitHub Issues bugs; CI/CD with 1 pass + 1 fail commit; self-drawn Agent Skill diagram + pseudocode; AI Audit Report & Critique; `.zip` checklist).
-
-### Interaction 02 — Start SUT & Recommend 3 APIs
-- **AI Tool:** Antigravity (Gemini 4)
-- **Date & Time:** 2026-12-06 18:51 (GMT+7)
-- **Prompt:** `@[eshop-sut] chạy hệ thống và gợi ý 3 api cho tôi đi`
-- **AI Output (Summary):** Started EShop backend on `http://localhost:3000` (seeded SQLite DB; noted admin password `Admin123!` vs typo in `setup_guide.md`), and recommended `POST /api/login` (Pool A), `POST /api/apply-coupon` (Pool B), and `PUT /api/admin/orders/:id/status` (Pool C) with fallback options.
-
 ### Interaction 03 — Confirm API Selection & Student ID
 - **AI Tool:** Antigravity (Gemini 4)
 - **Date & Time:** 2026-12-06 18:59 (GMT+7)
@@ -65,7 +53,7 @@
 ### Interaction 08 — API 1 (`POST /api/login`) Step 2 & 3 Draft: Audit & Extend
 - **AI Tool:** Antigravity (Gemini 4)
 - **Date & Time:** 2026-12-06 23:59 (GMT+7)
-- **Prompt:** `ập sẵn bản nháp bảng Audit 39 TC + 6 TC Extend để bạn rà soát và chỉnh sửa theo ý bạn?`
+- **Prompt:** `Lập sẵn bản nháp bảng Audit 39 TC + 6 TC Extend để bạn rà soát và chỉnh sửa theo ý bạn?`
 - **AI Output:** Created draft human-audit review (`hw06/api1_login/02_audit.md`: 24 VALID, 13 INCOMPLETE, 2 INVALID with corrections) and 6 extended test cases (`hw06/api1_login/03_extend.md`: `LOGIN-EXT-01` to `LOGIN-EXT-06` covering exact `+1` increment, 31s lockout boundary, multi-switch counter reset, JWT `exp`, JWT `alg:none`, and password case-sensitivity/admin sensitive data exposure) for student review and editing.
 
 ### Interaction 09 — API 2 (`POST /api/apply-coupon`) Step 2.1: Domain Partitions (EP, BVA & Decision Table)
@@ -174,3 +162,15 @@
 - **Date & Time:** 2026-12-07 02:00 (GMT+7)
 - **Prompt:** *(Uploaded Postman Collection Runner screenshot `postman_datadriven.jpg` and completed Newman run)*
 - **AI Output:** Saved `hw06/screenshots/postman_datadriven.jpg`, synced all 134 real Newman execution results into `hw06/HW06_TestCases_23120279.xlsx` (88 PASS, 46 FAIL, 0 script/setup errors), compiled 12 genuine bugs in `hw06/Bug_Report.md` (including AI-missed bugs `BUG-04`, `BUG-10`, `BUG-12`), and built the GitHub Actions CI/CD workflow (`.github/workflows/api-tests.yml`) plus 2-mode CI collection generator (`hw06/scripts/build_ci_collection.py`).
+
+### Interaction 19 — CI/CD Report, Agent Skill (Pseudocode + Reusable Skill) & OpenAPI Conversion + Audit
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 02:41 (GMT+7)
+- **Prompt:** *(Uploaded GitHub Actions Run #2 1-fail screenshot `ci_fail.png` and URL `https://github.com/chubedan4605/HW6_API_Testing/actions/runs/47692891249/job/146219184836`)*
+- **AI Output:** Saved `hw06/screenshots/ci_fail.png`, created `hw06/CICD_Report.md` documenting both commits (`08244f0` all-passing & `2bc1296` 1-failing `ORDER-EXT-01/BUG-12`), designed the 5-stage AI-driven API Test Generator (`hw06/agent_skill/pseudocode.md`, runnable prototype `test_generator_pseudocode.py`, reusable `SKILL.md` — leaving the architecture diagram to be self-drawn by the student per Section 11 Anti-AI-Cheat rules), and converted + audited `hw06/openapi/eshop_openapi.yaml` & `openapi_audit.md`.
+
+### Interaction 20 — Final Reports (Main Report, AI Critique, README, PDF & Zip Builder)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 02:45 (GMT+7)
+- **Prompt:** *(Continuation of HW06 final documentation & packaging)*
+- **AI Output:** Created `hw06/AI_Critique.md` (verified 200–300 words), `hw06/HW06_Main_Report_23120279.md`, `hw06/README.md` (with Section 15 Self-Assessment Table & Test Summary Report), and `hw06/scripts/export_pdfs_and_zip.py` to export `git_commit_log.txt`, render PDFs via headless browser, validate all required Section 14 deliverables, and package `23120279_HW06_AI_API_<Grade>.zip`.

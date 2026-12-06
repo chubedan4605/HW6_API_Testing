@@ -1,0 +1,261 @@
+commit 4f5a1808c2eaf11fd7a157ea69b184577e015af7 (HEAD -> main, origin/main, origin/HEAD)
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 03:04:36 +0700
+
+    docs(hw06): finalize diagram, bug evidence screenshots, openapi, reports, and PDFs
+
+ .gitignore                                    |   2 +
+ hw06/AI_Audit_Report.md                       |  26 +-
+ hw06/AI_Audit_and_Critique_23120279.pdf       | Bin 0 -> 353333 bytes
+ hw06/AI_Critique.md                           |   3 +
+ hw06/Bug_Report.md                            |  60 ++-
+ hw06/CICD_Report.md                           |  40 ++
+ hw06/HW06_Main_Report_23120279.md             | 142 ++++++
+ hw06/HW06_Main_Report_23120279.pdf            | Bin 0 -> 855265 bytes
+ hw06/README.md                                |  54 +++
+ hw06/agent_skill/SKILL.md                     |  42 ++
+ hw06/agent_skill/pseudocode.md                |  94 ++++
+ hw06/agent_skill/test_generator_diagram.png   | Bin 0 -> 64214 bytes
+ hw06/agent_skill/test_generator_pseudocode.py | 192 ++++++++
+ hw06/git_commit_log.txt                       | 263 +++++++++++
+ hw06/openapi/eshop_openapi.yaml               | 623 ++++++++++++++++++++++++++
+ hw06/openapi/openapi_audit.md                 |  16 +
+ hw06/screenshots/ci_fail.png                  | Bin 0 -> 124731 bytes
+ hw06/screenshots/ci_pass.png                  | Bin 0 -> 106218 bytes
+ hw06/screenshots/issues/bug01_evidence.png    | Bin 0 -> 58406 bytes
+ hw06/screenshots/issues/bug02_evidence.png    | Bin 0 -> 58225 bytes
+ hw06/screenshots/issues/bug03_evidence.png    | Bin 0 -> 82857 bytes
+ hw06/screenshots/issues/bug04_evidence.png    | Bin 0 -> 41871 bytes
+ hw06/screenshots/issues/bug05_evidence.png    | Bin 0 -> 123764 bytes
+ hw06/screenshots/issues/bug06_evidence.png    | Bin 0 -> 59593 bytes
+ hw06/screenshots/issues/bug07_evidence.png    | Bin 0 -> 65240 bytes
+ hw06/screenshots/issues/bug08_evidence.png    | Bin 0 -> 60302 bytes
+ hw06/screenshots/issues/bug09_evidence.png    | Bin 0 -> 89121 bytes
+ hw06/screenshots/issues/bug10_evidence.png    | Bin 0 -> 62571 bytes
+ hw06/screenshots/issues/bug11_evidence.png    | Bin 0 -> 58048 bytes
+ hw06/screenshots/issues/bug12_evidence.png    | Bin 0 -> 34857 bytes
+ hw06/scripts/export_pdfs_and_zip.py           | 299 ++++++++++++
+ hw06/scripts/render_bug_screenshots.py        | 159 +++++++
+ 32 files changed, 1978 insertions(+), 37 deletions(-)
+
+commit 2bc12960542c8ee3c2b4cb872fec9621c50fbf72
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 02:40:26 +0700
+
+    ci(hw06): enable ORDER-EXT-01 (BUG-12) demonstrating 1 failing test case
+
+ .../EShop_CI_Regression.postman_collection.json    | 51 +++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 1 deletion(-)
+
+commit 08244f0156dc034f12830cac26def689ef266bd1
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 02:38:18 +0700
+
+    ci(hw06): add GitHub Actions Newman pipeline (all passing baseline)
+
+ .github/workflows/api-tests.yml                    |  57 ++
+ .../EShop_CI_Regression.postman_collection.json    | 974 +++++++++++++++++++++
+ hw06/scripts/build_ci_collection.py                | 184 ++++
+ 3 files changed, 1215 insertions(+)
+
+commit 7235da27dc51af4068b4707c92d17419ba55b024
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 02:38:16 +0700
+
+    test(hw06): execute Newman suite (134 TCs) and document 12 bugs
+
+ hw06/AI_Audit_Report.md                            |     16 +
+ hw06/Bug_Report.md                                 |    165 +
+ hw06/HW06_TestCases_23120279.xlsx                  |    Bin 0 -> 37675 bytes
+ hw06/api2_coupon/01_ai_generated.md                |     71 +
+ hw06/postman/EShop_CI.postman_environment.json     |     18 +
+ ...hop_DataDriven_23120279.postman_collection.json |     84 +
+ .../EShop_HW06_23120279.postman_collection.json    |   9243 ++
+ hw06/postman/EShop_Local.postman_environment.json  |     18 +
+ hw06/postman/data/coupon_bva_data.csv              |     11 +
+ hw06/reports/newman_datadriven_report.html         |   3802 +
+ hw06/reports/newman_report.html                    |  53740 ++++++++
+ hw06/reports/newman_results.json                   | 117718 ++++++++++++++++++
+ hw06/screenshots/postman_console_student_id.jpg    |    Bin 0 -> 106138 bytes
+ hw06/screenshots/postman_datadriven.jpg            |    Bin 0 -> 102376 bytes
+ hw06/screenshots/postman_mock_server.png           |    Bin 0 -> 99437 bytes
+ hw06/scripts/build_excel.py                        |    274 +
+ hw06/scripts/build_postman_collection.py           |   1732 +
+ 17 files changed, 186892 insertions(+)
+
+commit 84b4ef6a23e5a871f31c66f29d348f3e15745034
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:45:42 +0700
+
+    feat(api3): extend 6 manual test cases for PUT /api/admin/orders/:id/status
+
+ hw06/api3_order_status/03_extend.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+commit 1ce7aad86cd19f10e539b24109f0cb9ba839bec6
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:41:00 +0700
+
+    docs(api3): audit 39 AI test cases for PUT /api/admin/orders/:id/status
+
+ hw06/api3_order_status/02_audit.md | 78 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+
+commit f08bf3fa7fadd8e0f50056ca5ea5c61aa42fde0d
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:40:57 +0700
+
+    feat(api3): generate 39 AI test cases for PUT /api/admin/orders/:id/status
+
+ hw06/AI_Audit_Report.md                   | 49 +++++++++++++++++++++
+ hw06/api3_order_status/01_ai_generated.md | 72 +++++++++++++++++++++++++++++++
+ 2 files changed, 121 insertions(+)
+
+commit ae3370f179b822bed0a64722b27ab4a4dba48ef9
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:40:45 +0700
+
+    feat(api2): extend 6 manual test cases for POST /api/apply-coupon
+
+ hw06/api2_coupon/03_extend.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+commit f6fb527e3150f981285813ee889110ca72fcf905
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:36:43 +0700
+
+    docs(api2): audit 38 AI test cases for POST /api/apply-coupon
+
+ hw06/AI_Audit_Report.md      | 42 +++++++++++++++++++++++++
+ hw06/api2_coupon/02_audit.md | 75 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 117 insertions(+)
+
+commit 4f00d2ba2d4cf4a37058ccd364367f7aac1a6c9f
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:36:37 +0700
+
+    feat(api2): generate 38 AI test cases for POST /api/apply-coupon
+
+ hw06/api1_login/03_extend.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+commit 597bdf018688ec1011aa4ebc036b545feee53b5f
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:00:58 +0700
+
+    docs(api1): audit 39 AI test cases for POST /api/login
+
+ hw06/api1_login/02_audit.md | 76 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+
+commit 35bb5d6074247f0c3ecd1dc7b766478aceb8613f
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-07 00:00:56 +0700
+
+    feat(api1): generate 39 AI test cases for POST /api/login
+
+ hw06/AI_Audit_Report.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 042497df608681f91a7582aadf052fa1a4b7ca74
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-06 23:57:07 +0700
+
+    feat(api1): generate 39 AI test cases for POST /api/login
+
+ hw06/AI_Audit_Report.md            | 28 +++++++++++++++
+ hw06/api1_login/01_ai_generated.md | 72 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 100 insertions(+)
+
+commit 6988a9c8833ee0ded5165a23e4a3d65a078b10d5
+Author: Quang Kan <minpro111@gmail.com>
+Date:   2026-12-06 20:11:10 +0700
+
+    chore(hw06): init gitignore and AI audit log
+
+ .gitignore              |  5 +++++
+ hw06/AI_Audit_Report.md | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+
+commit 85af3ba875c88283615e22cb108f13e2fccaf0e9
+Author: ttbhanh-hcmus <ttbhanh@hcmus.edu.vn>
+Date:   2026-05-15 08:30:35 +0700
+
+    first upload
+
+ README.md                                 |  290 +-
+ api_specification.md                      |  214 +
+ backend/database.js                       |  119 +
+ backend/database.sqlite                   |  Bin 0 -> 36864 bytes
+ backend/package-lock.json                 | 1663 ++++++
+ backend/package.json                      |   20 +
+ backend/server.js                         |  572 ++
+ backend/test_profile.js                   |    8 +
+ frontend-admin/.gitignore                 |   24 +
+ frontend-admin/README.md                  |   16 +
+ frontend-admin/eslint.config.js           |   21 +
+ frontend-admin/index.html                 |   13 +
+ frontend-admin/package-lock.json          | 3681 ++++++++++++
+ frontend-admin/package.json               |   32 +
+ frontend-admin/postcss.config.js          |    6 +
+ frontend-admin/public/favicon.svg         |    1 +
+ frontend-admin/public/icons.svg           |   24 +
+ frontend-admin/src/App.css                |  184 +
+ frontend-admin/src/App.jsx                |  922 +++
+ frontend-admin/src/assets/hero.png        |  Bin 0 -> 13057 bytes
+ frontend-admin/src/assets/react.svg       |    1 +
+ frontend-admin/src/assets/vite.svg        |    1 +
+ frontend-admin/src/index.css              |    8 +
+ frontend-admin/src/main.jsx               |   10 +
+ frontend-admin/tailwind.config.js         |   11 +
+ frontend-admin/vite.config.js             |   11 +
+ frontend-mobile/.gitignore                |   41 +
+ frontend-mobile/App.js                    | 1300 +++++
+ frontend-mobile/app.json                  |   29 +
+ frontend-mobile/assets/adaptive-icon.png  |  Bin 0 -> 17547 bytes
+ frontend-mobile/assets/favicon.png        |  Bin 0 -> 1466 bytes
+ frontend-mobile/assets/icon.png           |  Bin 0 -> 22380 bytes
+ frontend-mobile/assets/splash-icon.png    |  Bin 0 -> 17547 bytes
+ frontend-mobile/index.js                  |    8 +
+ frontend-mobile/package-lock.json         | 8773 +++++++++++++++++++++++++++++
+ frontend-mobile/package.json              |   18 +
+ frontend-web/.gitignore                   |   24 +
+ frontend-web/README.md                    |   16 +
+ frontend-web/eslint.config.js             |   21 +
+ frontend-web/index.html                   |   13 +
+ frontend-web/package-lock.json            | 3681 ++++++++++++
+ frontend-web/package.json                 |   32 +
+ frontend-web/postcss.config.js            |    6 +
+ frontend-web/public/favicon.svg           |    1 +
+ frontend-web/public/icons.svg             |   24 +
+ frontend-web/src/App.css                  |  184 +
+ frontend-web/src/App.jsx                  |   71 +
+ frontend-web/src/assets/hero.png          |  Bin 0 -> 13057 bytes
+ frontend-web/src/assets/react.svg         |    1 +
+ frontend-web/src/assets/vite.svg          |    1 +
+ frontend-web/src/context/AuthContext.jsx  |   50 +
+ frontend-web/src/context/CartContext.jsx  |   36 +
+ frontend-web/src/index.css                |   14 +
+ frontend-web/src/main.jsx                 |   10 +
+ frontend-web/src/pages/Cart.jsx           |   79 +
+ frontend-web/src/pages/Checkout.jsx       |  151 +
+ frontend-web/src/pages/ForgotPassword.jsx |  100 +
+ frontend-web/src/pages/Home.jsx           |  116 +
+ frontend-web/src/pages/Login.jsx          |   69 +
+ frontend-web/src/pages/ProductDetail.jsx  |   73 +
+ frontend-web/src/pages/Profile.jsx        |  217 +
+ frontend-web/src/pages/Register.jsx       |   83 +
+ frontend-web/tailwind.config.js           |   11 +
+ frontend-web/vite.config.js               |    7 +
+ run_servers.sh                            |    5 +
+ setup_guide.md                            |  117 +
+ 66 files changed, 23232 insertions(+), 2 deletions(-)
+
+commit 2f9bf2bab45855abf211377a5d5eba10031649e3
+Author: Hanh Tran <ttbhanh@fit.hcmus.edu.vn>
+Date:   2026-05-15 08:27:44 +0700
+
+    Initial commit
+
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)

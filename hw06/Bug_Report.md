@@ -7,20 +7,22 @@
 
 ## Tổng quan Bug phát hiện (12 Genuine Bugs)
 
+![Trang GitHub Issues — 12 Genuine Bugs](screenshots/issues/github_issues_page.jpg)
+
 | Bug ID | API | Severity | AI Missed? | Tóm tắt lỗi | Test Case phát hiện | GitHub Issue |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `BUG-01` | API 1 (`POST /api/login`) | **High** | Một phần (Extend chốt gốc) | Bộ đếm `login_attempts` tăng `+2` thay vì `+1` → khóa sớm sau 2 lần sai | `LOGIN-ST-03`, `ST-04`, `EXT-01`, `EXT-03` | *(điền link #1)* |
-| `BUG-02` | API 1 (`POST /api/login`) | **High** | Một phần (Extend đo biên 31s) | Thời gian khóa tài khoản là **180 giây** thay vì **30 giây** (FR-02) | `LOGIN-ST-07`, `ST-08`, `EXT-02` | *(điền link #2)* |
-| `BUG-03` | API 1 (`POST /api/login`) | **Critical** | Không | Lộ mật khẩu **plaintext** (`password`) và trường nội bộ trong response `user` (`SEC-01`) | `LOGIN-SEC-03`, `SCH-03`, `EXT-06` | *(điền link #3)* |
-| `BUG-04` | API 1 (`POST /api/login`) | **Medium** | **Có (AI Missed)** | JWT Token không có claim `exp` → token hợp lệ vĩnh viễn (OWASP API2) | `LOGIN-EXT-04` | *(điền link #4)* |
-| `BUG-05` | API 1 (`POST /api/login`) | **Medium** | Không | Thiếu input validation (`400` trả nhầm `401`), crash `500` khi `text/plain`, lộ HTML stack trace khi malformed JSON | `LOGIN-DP-05`–`12`, `SEC-08`, `SEC-09` | *(điền link #5)* |
-| `BUG-06` | API 2 (`POST /api/apply-coupon`) | **Critical** | Không (Extend mở rộng đa hệ số) | Công thức mã `percent` sai: `total * (1 - discount_value)` → `discount_amount` âm, `final_amount` tăng gấp 10 lần | `COUPON-DP-01`, `DP-05`, `ST-01`, `ST-06`, `SCH-02`, `SCH-04`, `EXT-05` | *(điền link #6)* |
-| `BUG-07` | API 2 (`POST /api/apply-coupon`) | **High** | Không | Lỗi biên BVA: kiểm tra `total_amount > min_order_amount` thay vì `>=` (vi phạm FR-09 C3) | `COUPON-DP-04`, `DP-07`, `SCH-03`, `DD-02`, `DD-07` | *(điền link #7)* |
-| `BUG-08` | API 2 (`POST /api/apply-coupon`) | **Critical** | Không | Thiếu middleware xác thực JWT (`SEC-02`, FR-09 C4) — ai chưa đăng nhập cũng gọi được | `COUPON-SEC-01`, `SEC-02` | *(điền link #8)* |
-| `BUG-09` | API 2 (`POST /api/apply-coupon`) | **Critical** | Một phần (`EXT-06` AI Missed) | IDOR & Bypass giới hạn lượt dùng C5 bằng `user_id` giả (`999999`), bỏ trống `user_id`, hoặc chuỗi `"1 OR 1=1"` | `COUPON-SEC-03`, `SEC-04`, `SEC-06`, `EXT-06` | *(điền link #9)* |
-| `BUG-10` | API 2 (`POST /api/apply-coupon`) | **Medium** | **Có (AI Missed)** | Cho phép `final_amount` âm (`-300,000 ₫`) khi `fixed` discount > tổng đơn; ưu tiên báo lỗi sai khi vừa hết hạn vừa dưới ngưỡng | `COUPON-EXT-01`, `COUPON-EXT-02` | *(điền link #10)* |
-| `BUG-11` | API 3 (`PUT /api/admin/orders/:id/status`) | **Critical** | Một phần (`EXT-05` xuyên user) | Thiếu kiểm tra `role === 'admin'` (`SEC-03`, FR-12) — User thường sửa/hủy được đơn của chính mình và đơn của User khác | `ORDER-SEC-03`, `ORDER-EXT-05` | *(điền link #11)* |
-| `BUG-12` | API 3 (`PUT /api/admin/orders/:id/status`) | **Critical** | **Có (AI Missed)** | Cho phép chuyển đổi bất hợp lệ từ Final State **`canceled → delivered`** (vi phạm FR-10, làm sai lệch doanh thu Dashboard FR-13) | `ORDER-EXT-01` | *(điền link #12)* |
+| `BUG-01` | API 1 (`POST /api/login`) | **High** | Một phần (Extend chốt gốc) | Bộ đếm `login_attempts` tăng `+2` thay vì `+1` → khóa sớm sau 2 lần sai | `LOGIN-ST-03`, `ST-04`, `EXT-01`, `EXT-03` | [#1](https://github.com/chubedan4605/HW6_API_Testing/issues/1) |
+| `BUG-02` | API 1 (`POST /api/login`) | **High** | Một phần (Extend đo biên 31s) | Thời gian khóa tài khoản là **180 giây** thay vì **30 giây** (FR-02) | `LOGIN-ST-07`, `ST-08`, `EXT-02` | [#2](https://github.com/chubedan4605/HW6_API_Testing/issues/2) |
+| `BUG-03` | API 1 (`POST /api/login`) | **Critical** | Không | Lộ mật khẩu **plaintext** (`password`) và trường nội bộ trong response `user` (`SEC-01`) | `LOGIN-SEC-03`, `SCH-03`, `EXT-06` | [#3](https://github.com/chubedan4605/HW6_API_Testing/issues/3) |
+| `BUG-04` | API 1 (`POST /api/login`) | **Medium** | **Có (AI Missed)** | JWT Token không có claim `exp` → token hợp lệ vĩnh viễn (OWASP API2) | `LOGIN-EXT-04` | [#4](https://github.com/chubedan4605/HW6_API_Testing/issues/4) |
+| `BUG-05` | API 1 (`POST /api/login`) | **Medium** | Không | Thiếu input validation (`400` trả nhầm `401`), crash `500` khi `text/plain`, lộ HTML stack trace khi malformed JSON | `LOGIN-DP-05`–`12`, `SEC-08`, `SEC-09` | [#5](https://github.com/chubedan4605/HW6_API_Testing/issues/5) |
+| `BUG-06` | API 2 (`POST /api/apply-coupon`) | **Critical** | Không (Extend mở rộng đa hệ số) | Công thức mã `percent` sai: `total * (1 - discount_value)` → `discount_amount` âm, `final_amount` tăng gấp 10 lần | `COUPON-DP-01`, `DP-05`, `ST-01`, `ST-06`, `SCH-02`, `SCH-04`, `EXT-05` | [#6](https://github.com/chubedan4605/HW6_API_Testing/issues/6) |
+| `BUG-07` | API 2 (`POST /api/apply-coupon`) | **High** | Không | Lỗi biên BVA: kiểm tra `total_amount > min_order_amount` thay vì `>=` (vi phạm FR-09 C3) | `COUPON-DP-04`, `DP-07`, `SCH-03`, `DD-02`, `DD-07` | [#7](https://github.com/chubedan4605/HW6_API_Testing/issues/7) |
+| `BUG-08` | API 2 (`POST /api/apply-coupon`) | **Critical** | Không | Thiếu middleware xác thực JWT (`SEC-02`, FR-09 C4) — ai chưa đăng nhập cũng gọi được | `COUPON-SEC-01`, `SEC-02` | [#8](https://github.com/chubedan4605/HW6_API_Testing/issues/8) |
+| `BUG-09` | API 2 (`POST /api/apply-coupon`) | **Critical** | Một phần (`EXT-06` AI Missed) | IDOR & Bypass giới hạn lượt dùng C5 bằng `user_id` giả (`999999`), bỏ trống `user_id`, hoặc chuỗi `"1 OR 1=1"` | `COUPON-SEC-03`, `SEC-04`, `SEC-06`, `EXT-06` | [#9](https://github.com/chubedan4605/HW6_API_Testing/issues/9) |
+| `BUG-10` | API 2 (`POST /api/apply-coupon`) | **Medium** | **Có (AI Missed)** | Cho phép `final_amount` âm (`-300,000 ₫`) khi `fixed` discount > tổng đơn; ưu tiên báo lỗi sai khi vừa hết hạn vừa dưới ngưỡng | `COUPON-EXT-01`, `COUPON-EXT-02` | [#10](https://github.com/chubedan4605/HW6_API_Testing/issues/10) |
+| `BUG-11` | API 3 (`PUT /api/admin/orders/:id/status`) | **Critical** | Một phần (`EXT-05` xuyên user) | Thiếu kiểm tra `role === 'admin'` (`SEC-03`, FR-12) — User thường sửa/hủy được đơn của chính mình và đơn của User khác | `ORDER-SEC-03`, `ORDER-EXT-05` | [#11](https://github.com/chubedan4605/HW6_API_Testing/issues/11) |
+| `BUG-12` | API 3 (`PUT /api/admin/orders/:id/status`) | **Critical** | **Có (AI Missed)** | Cho phép chuyển đổi bất hợp lệ từ Final State **`canceled → delivered`** (vi phạm FR-10, làm sai lệch doanh thu Dashboard FR-13) | `ORDER-EXT-01` | [#12](https://github.com/chubedan4605/HW6_API_Testing/issues/12) |
 
 > *Ghi chú:* Lỗi server crash `500` khi gửi `Content-Type: text/plain` và rò rỉ HTML stack trace khi gửi malformed JSON xuất hiện đồng loạt trên cả 3 API (`LOGIN-SEC-08/09`, `COUPON-SEC-09/10`, `ORDER-SEC-07/08`) do thiếu Express JSON error-handling middleware toàn cục (ghi nhận tổng hợp trong `BUG-05`).
 
@@ -37,7 +39,8 @@
   4. Gửi `POST /api/login` lần 3 với **mật khẩu đúng**.
 - **Expected Result:** Trả về `200 OK`, đăng nhập thành công và reset `login_attempts = 0` (chỉ khóa sau ≥ 3 lần sai liên tiếp).
 - **Actual Result:** Trả về `403 Forbidden` (`"Tài khoản đã bị khóa. Vui lòng thử lại sau."`) do backend cộng `login_attempts + 2` (2 lần sai thành `4 >= 3`).
-- **Screenshot:** `hw06/screenshots/issues/bug01_lockout_count.png` *(đính kèm lên GitHub Issue)*
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/1
+- **Screenshot:** `hw06/screenshots/issues/bug01_evidence.png`
 
 ---
 
@@ -49,7 +52,8 @@
   3. Gửi `POST /api/login` với mật khẩu đúng.
 - **Expected Result:** Tài khoản tự mở khóa sau 30 giây và trả về `200 OK`.
 - **Actual Result:** Vẫn trả về `403 Forbidden` vì backend thiết lập `lockedUntil = Date.now() + 180000` (180 giây = 3 phút).
-- **Screenshot:** `hw06/screenshots/issues/bug02_lockout_180s.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/2
+- **Screenshot:** `hw06/screenshots/issues/bug02_evidence.png`
 
 ---
 
@@ -60,7 +64,8 @@
   2. Kiểm tra object `user` trong JSON response `200 OK`.
 - **Expected Result:** `user` chỉ chứa thông tin công khai (`id`, `name`, `email`, `role`), tuyệt đối không chứa `password`, `reset_token`, `login_attempts`, `locked_until`; mật khẩu trong CSDL phải được hash (`SEC-01`).
 - **Actual Result:** Response trả nguyên dòng `SELECT * FROM users`, làm lộ trực tiếp `"password": "Admin123!"` (plaintext!), `login_attempts`, `locked_until`, `reset_token`.
-- **Screenshot:** `hw06/screenshots/postman_console_student_id.jpg` *(thấy trực tiếp `"password": "Admin123!"` trong response)*
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/3
+- **Screenshot:** `hw06/screenshots/postman_console_student_id.jpg`, `hw06/screenshots/issues/bug03_evidence.png`
 
 ---
 
@@ -71,7 +76,8 @@
   2. Giải mã Base64URL phần payload của JWT.
 - **Expected Result:** Payload phải chứa claim `exp` (số nguyên > `iat`) để giới hạn thời gian sống của phiên đăng nhập.
 - **Actual Result:** Payload chỉ có `{"id": 2, "role": "user", "iat": ...}`, `exp` là `undefined` → token có hiệu lực vĩnh viễn.
-- **Screenshot:** `hw06/screenshots/issues/bug04_jwt_no_exp.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/4
+- **Screenshot:** `hw06/screenshots/issues/bug04_evidence.png`
 
 ---
 
@@ -83,7 +89,8 @@
   3. Gửi payload JSON hỏng cú pháp (`{"email":"test@eshop.com","password":`) → nhận `400` với `Content-Type: text/html` chứa stack trace nội bộ của Express.
 - **Expected Result:** Input rỗng/thiếu/sai kiểu trả `400 Bad Request` dạng JSON; sai `Content-Type` trả `400`/`415` dạng JSON (không crash `500`); malformed JSON trả `400` dạng JSON sạch không lộ stack trace.
 - **Actual Result:** Trả `401` cho missing/null input, `500` cho `text/plain`, và HTML stack trace cho malformed JSON.
-- **Screenshot:** `hw06/screenshots/issues/bug05_error_handling.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/5
+- **Screenshot:** `hw06/screenshots/issues/bug05_evidence.png`
 
 ---
 
@@ -94,7 +101,8 @@
   2. Thử thêm mã phần trăm 1% (`PCT1`) trên `400000`.
 - **Expected Result:** Theo FR-09 (`discount_amount = total * discount_value / 100`): với `SAVE10` (10%), `discount_amount = 50000`, `final_amount = 450000`; với 1% trên `400000`, `discount_amount = 4000`, `final_amount = 396000`.
 - **Actual Result:** Với `SAVE10`, server trả `discount_amount = -4500000`, `final_amount = 5000000` (tăng giá 10 lần!); với 1%, server trả `discount_amount = 0`, `final_amount = 400000`.
-- **Screenshot:** `hw06/screenshots/issues/bug06_percent_formula.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/6
+- **Screenshot:** `hw06/screenshots/issues/bug06_evidence.png`
 
 ---
 
@@ -105,7 +113,8 @@
   2. Hoặc `{"code": "SAVE10", "total_amount": 300000, "user_id": 2}` (ngưỡng `300000`).
 - **Expected Result:** Theo FR-09 C3 (`total_amount >= min_order_amount`), đơn hàng đạt đúng ngưỡng phải trả `200 OK`.
 - **Actual Result:** Trả về `400 Bad Request` (`"Đơn hàng chưa đủ giá trị tối thiểu 500,000 ₫..."`) do code so sánh chặt `total_amount > coupon.min_order_amount`.
-- **Screenshot:** `hw06/screenshots/postman_datadriven.jpg` *(Iteration 2 `DD-02` FAIL rõ ràng)*
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/7
+- **Screenshot:** `hw06/screenshots/postman_datadriven.jpg`, `hw06/screenshots/issues/bug07_evidence.png`
 
 ---
 
@@ -116,7 +125,8 @@
   2. Gửi lại với header `Authorization: Bearer invalid.jwt.token`.
 - **Expected Result:** Trả `401 Unauthorized` khi thiếu token và `403 Forbidden` khi token không hợp lệ.
 - **Actual Result:** Cả 2 trường hợp đều trả về `200 OK` và tính giảm giá thành công vì route thiếu middleware `authenticateToken`.
-- **Screenshot:** `hw06/screenshots/issues/bug08_coupon_no_auth.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/8
+- **Screenshot:** `hw06/screenshots/issues/bug08_evidence.png`
 
 ---
 
@@ -127,7 +137,8 @@
   2. Dùng JWT của User A gọi `POST /api/apply-coupon` với 1 trong 3 cách: (a) truyền `"user_id": <userB_id>`, (b) **bỏ trống trường `user_id`**, hoặc (c) truyền `"user_id": 999999` (ID không tồn tại).
 - **Expected Result:** Backend phải lấy `user_id` từ JWT của User A (`req.user.id`) và từ chối `400 Bad Request` do đã hết lượt.
 - **Actual Result:** Cả 3 cách đều trả về `200 OK`, cho phép dùng mã giảm giá **vô hạn lần**.
-- **Screenshot:** `hw06/screenshots/issues/bug09_coupon_idor_bypass.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/9
+- **Screenshot:** `hw06/screenshots/issues/bug09_evidence.png`
 
 ---
 
@@ -138,7 +149,8 @@
   2. (b) Gọi `POST /api/apply-coupon` với mã hết hạn `EXPIRED` (`expired_at = 2020-01-01`, `min = 100000`) và `total_amount = 50000` → trả `400` với thông báo *"chưa đủ giá trị tối thiểu"* thay vì *"mã giảm giá đã hết hạn"*.
 - **Expected Result:** `final_amount` phải được chặn `>= 0`; với mã đã hết hạn, cần ưu tiên kiểm tra và báo lỗi hết hạn (C2) trước ngưỡng đơn hàng (C3).
 - **Actual Result:** `final_amount = -300000` và thông báo lỗi hướng dẫn sai người dùng mua thêm cho mã đã hết hạn.
-- **Screenshot:** `hw06/screenshots/issues/bug10_coupon_edge_cases.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/10
+- **Screenshot:** `hw06/screenshots/issues/bug10_evidence.png`
 
 ---
 
@@ -150,7 +162,8 @@
   3. Dùng JWT của User B gọi `PUT /api/admin/orders/<orderId>/status` với `{"status": "canceled"}` (hoặc `{"status": "confirmed"}`).
 - **Expected Result:** Trả về `403 Forbidden` và trạng thái đơn hàng của User A giữ nguyên `pending`.
 - **Actual Result:** Trả về `200 OK` (`{"message": "Order status updated"}`) và hủy/thay đổi thành công đơn hàng của người khác do endpoint chỉ kiểm tra JWT mà không kiểm tra `req.user.role === 'admin'`.
-- **Screenshot:** `hw06/screenshots/issues/bug11_admin_role_escalation.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/11
+- **Screenshot:** `hw06/screenshots/issues/bug11_evidence.png`
 
 ---
 
@@ -162,4 +175,5 @@
   3. Admin tiếp tục gửi `PUT /api/admin/orders/<id>/status` với `{"status": "delivered"}`.
 - **Expected Result:** Theo FR-10, `canceled` là **Final State** (không được chuyển sang bất kỳ trạng thái nào khác) → bắt buộc trả `400 Bad Request`.
 - **Actual Result:** Trả về `200 OK` (`{"message": "Order status updated"}`), chuyển đơn đã hủy thành `delivered` — làm sai lệch nghiêm trọng doanh thu Dashboard (FR-13 chỉ cộng tổng các đơn `delivered`). **Lỗi này bị AI bỏ sót hoàn toàn ở bước Generate vì AI không vét cạn chuyển đổi chéo giữa 2 Final States (`canceled ↔ delivered`).**
-- **Screenshot:** `hw06/screenshots/issues/bug12_canceled_to_delivered.png`
+- **GitHub Issue:** https://github.com/chubedan4605/HW6_API_Testing/issues/12
+- **Screenshot:** `hw06/screenshots/issues/bug12_evidence.png`, `hw06/screenshots/ci_fail.png`
