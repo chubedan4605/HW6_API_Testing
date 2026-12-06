@@ -33,3 +33,31 @@
 - **Prompt:** `chọn bộ api bạn đề xuất này. mssv 23120279` *(attached screenshot of selected 3 APIs table)*
 - **AI Output (Summary):** Initialized `.gitignore` and `hw06/AI_Audit_Report.md`, provided public GitHub fork/remote setup instructions, and prepared the 4-step generation workflow for API 1 (`POST /api/login`).
 
+
+### Interaction 04 — API 1 (`POST /api/login`) Step 1.1: Domain Partitions (EP & BVA)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-06 22:45 (GMT+7)
+- **Prompt:**
+  > Dựa trên đặc tả POST /api/login trong api_specification.md và mục FR-02 trong README.md, hãy áp dụng kỹ thuật phân hoạch tương đương (EP) và phân tích giá trị biên (BVA) để thiết kế khoảng 12–15 test case cho các tham số email, password và cấu trúc request body (hợp lệ cho user/admin, sai thông tin, thiếu trường, rỗng, null, sai kiểu dữ liệu, khoảng trắng, độ dài biên). Xuất kết quả dạng bảng gồm: TC_ID, Category, Technique, Scenario, Request Body, Expected Status, Expected Result.
+- **AI Output:** Generated 15 black-box test cases (`LOGIN-DP-01` to `LOGIN-DP-15`) covering valid user/admin logins, invalid credentials, email format, empty/missing/null/wrong-type fields, whitespace, case sensitivity, and length boundary. Saved in `hw06/api1_login/01_ai_generated.md` (Section 1.1).
+
+### Interaction 05 — API 1 (`POST /api/login`) Step 1.2: State Transitions (FR-02 Lockout)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-06 23:06 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với POST /api/login theo mục FR-02 trong README.md, hãy dùng kỹ thuật State Transition Testing thiết kế 9 test case kiểm thử đầy đủ vòng đời khóa tài khoản: sai 1 lần (chưa khóa), sai 2 lần (chưa khóa), đăng nhập đúng sau 2 lần sai (thành công và reset bộ đếm về 0), sai 3 lần liên tiếp (bị khóa 30 giây), đăng nhập bằng mật khẩu đúng trong thời gian đang bị khóa (bị từ chối 403), đăng nhập sai trong lúc đang bị khóa, đợi hết 30 giây rồi đăng nhập đúng (mở khóa thành công), sai lại lần 1 sau khi vừa mở khóa (chưa bị khóa ngay), và kiểm tra khóa tài khoản A không ảnh hưởng tài khoản B. Xuất bảng gồm: TC_ID, Category, Technique, Precondition / State, Action / Request Body, Expected Status, Expected Result.
+- **AI Output:** Generated 9 state transition test cases (`LOGIN-ST-01` to `LOGIN-ST-09`) covering failed attempt increments (1→2→3), reset on valid login, 30s lockout enforcement on valid/invalid passwords, unlock after 30s, post-unlock retry behavior, and cross-account isolation. Appended to `hw06/api1_login/01_ai_generated.md` (Section 1.2).
+
+### Interaction 06 — API 1 (`POST /api/login`) Step 1.3: Security (`SEC-01`–`SEC-07`)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-06 23:20 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với POST /api/login dựa trên api_specification.md và bảng SEC-01–SEC-07 trong README.md, hãy thiết kế 9 test case bảo mật gồm: SQL Injection ở email và password (SEC-05), kiểm tra mật khẩu không lưu/không trả về dạng plaintext (SEC-01), thông báo lỗi không để lộ email có tồn tại hay không (User Enumeration), cấu trúc và chữ ký JWT token trả về (SEC-02), gửi thừa trường role: "admin" khi login, gửi sai HTTP method (GET /api/login), sai Content-Type, và payload JSON bị lỗi cú pháp (malformed JSON). Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 9 security test cases (`LOGIN-SEC-01` to `LOGIN-SEC-09`) covering SQLi on email/password, plaintext password & sensitive data exposure, user enumeration, JWT integrity, role parameter pollution, HTTP method tampering, wrong Content-Type, and malformed JSON. Appended to `hw06/api1_login/01_ai_generated.md` (Section 1.3).
+
+### Interaction 07 — API 1 (`POST /api/login`) Step 1.4: Schema Validation
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-06 23:54 (GMT+7)
+- **Prompt:**
+  > Hoàn tất bước sinh test case cho POST /api/login: hãy thiết kế 6 test case Schema Validation để kiểm tra chính xác định dạng JSON response, Content-Type: application/json, kiểu dữ liệu và các trường bắt buộc cho phản hồi 200 OK (message, token, user gồm id, name, email, role — không chứa trường nhạy cảm như password, reset_token), phản hồi 401 Unauthorized (error), phản hồi 403 Forbidden (error), và kiểm tra cấu trúc JWT 3 phần (header.payload.signature) có payload chứa id và role. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 6 schema validation test cases (`LOGIN-SCH-01` to `LOGIN-SCH-06`) covering `200 OK` top-level & nested `user` types, forbidden sensitive fields, JWT 3-part structure & claims, and `401`/`403` error schemas. Appended to `hw06/api1_login/01_ai_generated.md` (Section 1.4, total 39 AI-generated test cases for API 1).
