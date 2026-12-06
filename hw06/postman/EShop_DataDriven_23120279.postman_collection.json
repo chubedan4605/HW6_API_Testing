@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "EShop_HW06_23120279_DataDriven_Coupon",
+    "description": "Data-Driven Collection Runner showcase using coupon_bva_data.csv for POST /api/apply-coupon.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get(\"student_id\") || pm.collectionVariables.get(\"student_id\") || \"23120279\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: studentId });",
+          "console.log(`[HW06] ${pm.info.requestName} | ${pm.request.method} ${pm.request.url.toString()} | X-Student-Id: ${studentId}`);"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "student_id",
+      "value": "23120279"
+    }
+  ],
+  "item": [
+    {
+      "name": "[DD-COUPON] Data-Driven POST /api/apply-coupon ({{case_id}})",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/apply-coupon",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "apply-coupon"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"{{code}}\",\"total_amount\":{{total_amount}},\"user_id\":{{user_id}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+              "pm.test(`[${pm.iterationData.get(\"case_id\")}] Status is ${expectedStatus}`, () => pm.response.to.have.status(expectedStatus));",
+              "if (expectedStatus === 200) {",
+              "  const expectedDiscount = Number(pm.iterationData.get(\"expected_discount\"));",
+              "  const expectedFinal = Number(pm.iterationData.get(\"expected_final\"));",
+              "  pm.test(\"Discount and final_amount match CSV oracle\", () => {",
+              "    const d = pm.response.json();",
+              "    pm.expect(d.discount_amount).to.eql(expectedDiscount);",
+              "    pm.expect(d.final_amount).to.eql(expectedFinal);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

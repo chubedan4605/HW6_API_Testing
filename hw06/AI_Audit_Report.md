@@ -158,3 +158,19 @@
 - **Prompt:**
   > Hoàn tất bước sinh test case cho PUT /api/admin/orders/:id/status: hãy thiết kế 5 test case Schema Validation để kiểm tra Content-Type: application/json, cấu trúc và kiểu dữ liệu JSON response cho các phản hồi 200 OK (message), 400 Bad Request (error khi chuyển trạng thái sai), 401 Unauthorized (error), 403 Forbidden (error), và 404 Not Found (error khi đơn hàng không tồn tại), đảm bảo không rò rỉ stack trace hay thông tin nội bộ. Xuất theo cùng định dạng bảng.
 - **AI Output:** Generated 5 schema validation test cases (`ORDER-SCH-01` to `ORDER-SCH-05`, total 39 AI-generated test cases in `hw06/api3_order_status/01_ai_generated.md`), plus prepared draft Human Audit (`hw06/api3_order_status/02_audit.md`: 22 VALID, 16 INCOMPLETE — notably catching that seeded DB has no pre-existing orders — and 1 INVALID duplicate) and 6 manual Extend test cases (`hw06/api3_order_status/03_extend.md`: `ORDER-EXT-01` to `ORDER-EXT-06`, including the critical cross-final-state `canceled → delivered` transition).
+
+### Interaction 17 — Execute Setup: Postman Collections, Environments, Data-Driven CSV & Excel Workbook
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:46 (GMT+7)
+- **Prompt:** `làm bước Execute`
+- **AI Output:** Created builder scripts `hw06/scripts/build_postman_collection.py` and `hw06/scripts/build_excel.py`, generating:
+  - `hw06/postman/EShop_HW06_23120279.postman_collection.json` (196 requests covering all 134 unique test cases across 3 APIs + isolated `[SETUP]` steps, collection-level Pre-request Script injecting `X-Student-Id: 23120279` + Console log, Ajv JSON Schema assertions).
+  - `hw06/postman/EShop_DataDriven_23120279.postman_collection.json` + `hw06/postman/data/coupon_bva_data.csv` (10 CSV iterations).
+  - `hw06/postman/EShop_Local.postman_environment.json` & `hw06/postman/EShop_CI.postman_environment.json`.
+  - `hw06/HW06_TestCases_23120279.xlsx` (4 styled sheets: Summary + 3 API sheets, auto-syncing with Newman JSON export).
+
+### Interaction 18 — Real Newman Result Analysis, Bug Report & GitHub Actions CI/CD Setup
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 02:00 (GMT+7)
+- **Prompt:** *(Uploaded Postman Collection Runner screenshot `postman_datadriven.jpg` and completed Newman run)*
+- **AI Output:** Saved `hw06/screenshots/postman_datadriven.jpg`, synced all 134 real Newman execution results into `hw06/HW06_TestCases_23120279.xlsx` (88 PASS, 46 FAIL, 0 script/setup errors), compiled 12 genuine bugs in `hw06/Bug_Report.md` (including AI-missed bugs `BUG-04`, `BUG-10`, `BUG-12`), and built the GitHub Actions CI/CD workflow (`.github/workflows/api-tests.yml`) plus 2-mode CI collection generator (`hw06/scripts/build_ci_collection.py`).

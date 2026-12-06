@@ -1,0 +1,11 @@
+case_id,code,total_amount,user_id,expected_status,expected_discount,expected_final,notes
+DD-01,BIGBUY,499999,2,400,,,Below min_order_amount (500k)
+DD-02,BIGBUY,500000,2,200,50000,450000,Exact min_order_amount (catches > bug)
+DD-03,BIGBUY,500001,2,200,50000,450001,Above min_order_amount
+DD-04,BIGBUY,750000,2,200,50000,700000,Valid fixed coupon
+DD-05,VIP100,300001,2,200,100000,200001,Valid fixed VIP100 above min
+DD-06,SAVE10,299999,2,400,,,Below min_order_amount (300k)
+DD-07,SAVE10,300000,2,200,30000,270000,Exact min (catches > bug + % formula bug)
+DD-08,SAVE10,500000,2,200,50000,450000,Valid percent (catches % formula bug)
+DD-09,EXPIRED,200000,2,400,,,Expired coupon
+DD-10,NOTEXIST,500000,2,404,,,Non-existent coupon
