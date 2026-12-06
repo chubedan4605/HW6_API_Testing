@@ -1,0 +1,57 @@
+name: HW06 API Tests (Newman)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install Newman & HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop Backend Server
+        working-directory: backend
+        run: |
+          nohup node server.js > /tmp/eshop.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -s http://127.0.0.1:3000/api/products > /dev/null; then
+              echo "Backend is ready on http://127.0.0.1:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/eshop.log
+          exit 1
+
+      - name: Run Newman CI API Regression Suite (X-Student-Id 23120279)
+        run: |
+          mkdir -p hw06/reports
+          newman run hw06/postman/EShop_CI_Regression.postman_collection.json \
+            -e hw06/postman/EShop_CI.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export hw06/reports/ci_newman_report.html
+
+      - name: Upload Newman HTML Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-ci-report
+          path: hw06/reports/ci_newman_report.html
