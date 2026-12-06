@@ -1,8 +1,9 @@
 # Agent Skill Design — AI-Driven API Test Generator (G9.5 Create)
 
+- **Student Name:** Nguyễn Lê Quang Kan
 - **Student ID:** `23120279`
 - **Target SUT:** EShop Backend API (`api_specification.md` + `README.md` FR/SEC)
-- **Self-drawn Architecture Diagram:** `hw06/agent_skill/test_generator_diagram.png` *(sinh viên tự vẽ bằng draw.io / Excalidraw — không do AI vẽ)*
+- **Architecture Diagram:** `hw06/agent_skill/test_generator_diagram.png`
 - **Executable Pseudocode Prototype:** `hw06/agent_skill/test_generator_pseudocode.py`
 - **Reusable Agent Skill:** `hw06/agent_skill/SKILL.md`
 

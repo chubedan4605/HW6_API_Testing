@@ -1,13 +1,12 @@
 # HW06 – API Testing Report (EShop SUT)
 
+- **Student Name:** Nguyễn Lê Quang Kan
 - **Student ID:** `23120279`
 - **Course:** Software Testing (KTPM) — HW06-AI
 - **SUT:** EShop Backend API (`http://localhost:3000`)
 - **Public GitHub Repository:** https://github.com/chubedan4605/HW6_API_Testing
 - **GitHub Issues (Bug Reports):** https://github.com/chubedan4605/HW6_API_Testing/issues
 - **Date:** 2026-12-07
-
----
 
 ## 1. Selected APIs (Pools A, B, C)
 
@@ -17,20 +16,18 @@
 | **Pool B** | `POST /api/apply-coupon` | **FR-09** (Mã giảm giá) | Có 5 điều kiện C1–C5 và 2 công thức `percent`/`fixed` → giàu phân hoạch BVA/Decision Table, vòng đời lượt dùng và lỗi bảo mật `SEC-02`/IDOR. |
 | **Pool C** | `PUT /api/admin/orders/:id/status` | **FR-18 + FR-10** (Quản lý trạng thái đơn hàng — Admin) | Khớp trọng tâm Order State Machine (`pending → confirmed → shipping → delivered`, hủy & 2 Final States) kết hợp kiểm soát truy cập Admin (`FR-12`, `SEC-03`). |
 
----
-
 ## 2. Testing Pipeline Summary (Generate → Audit → Extend → Execute → Bugs)
 
 Quy trình được thực hiện theo chiến lược **AI-First từng bước** (mỗi API tách riêng 4 lượt prompt theo đúng 4 kỹ thuật: *Domain Partitions → State Transitions → Security → Schema Validation*, không dùng 1 prompt chung chung), sau đó rà soát thủ công (`VALID` / `INVALID` / `INCOMPLETE`), tự mở rộng thêm 6 test case/API, thực thi trên **Postman + Newman** với header bắt buộc `X-Student-Id: 23120279`, và ghi nhận commit Git riêng cho từng giai đoạn.
 
 ### 2.1 Thống kê tổng hợp toàn bộ 3 API
 
-| API | AI Generated | Audit (`VALID` / `INCOMPLETE` / `INVALID`) | Manual Extend | Total TCs | Executed | Passed | Failed | Genuine Bugs |
+| API | AI | Audit (V/Inc/Inv) | Extend | Total | Exec | Pass | Fail | Bugs |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **API 1:** `POST /api/login` | 39 | 24 / 13 / 2 | 6 | 45 | 45 | 24 | 21 | 5 (`BUG-01`–`05`) |
 | **API 2:** `POST /api/apply-coupon` | 38 | 26 / 10 / 2 | 6 | 44 | 44 | 24 | 20 | 5 (`BUG-06`–`10`) |
-| **API 3:** `PUT /api/admin/orders/:id/status` | 39 | 22 / 16 / 1 | 6 | 45 | 45 | 40 | 5 | 2 (`BUG-11`–`12`) |
-| **Tổng cộng** | **116** | **72 / 39 / 5** | **18** | **134** | **134** | **88** | **46** | **12** |
+| **API 3:** `PUT /api/admin/orders/:id/status` | 39 | 21 / 17 / 1 | 6 | 45 | 45 | 40 | 5 | 2 (`BUG-11`–`12`) |
+| **Tổng cộng** | **116** | **71 / 40 / 5** | **18** | **134** | **134** | **88** | **46** | **12** |
 
 > *Chi tiết từng test case, kết quả Audit, lý do AI bỏ sót và kết quả chạy Newman thực tế được lưu đầy đủ trong `hw06/HW06_TestCases_23120279.xlsx` và các file Markdown trong `hw06/api1_login/`, `hw06/api2_coupon/`, `hw06/api3_order_status/`.*
 
@@ -50,11 +47,9 @@ Quy trình được thực hiện theo chiến lược **AI-First từng bước
 
 #### API 3 — `PUT /api/admin/orders/:id/status` (FR-18 + FR-10)
 - **Generate (39 TC):** 11 Domain Partitions, 15 State Transitions đại diện, 8 Security, 5 Schema (`hw06/api3_order_status/01_ai_generated.md`).
-- **Audit (`22 VALID`, `16 INCOMPLETE`, `1 INVALID`):** Phát hiện `ORDER-DP-01` trùng hoàn toàn `ORDER-ST-01`, và phát hiện quan trọng rằng `backend/database.js` **không seed sẵn đơn hàng nào** → bổ sung chuỗi setup `POST /api/checkout` cô lập cho từng nhóm chuyển trạng thái.
+- **Audit (`21 VALID`, `17 INCOMPLETE`, `1 INVALID`):** Phát hiện `ORDER-DP-01` trùng hoàn toàn `ORDER-ST-01`, và phát hiện quan trọng rằng `backend/database.js` **không seed sẵn đơn hàng nào** → bổ sung chuỗi setup `POST /api/checkout` cô lập cho từng nhóm chuyển trạng thái.
 - **Extend (+6 TC):** Chuyển đổi chéo giữa 2 Final States **`canceled → delivered`** (`ORDER-EXT-01`) và `delivered → canceled` (`ORDER-EXT-02`), hủy khi đang `shipping` (`ORDER-EXT-03`), self-loop trên 2 Final States (`ORDER-EXT-04`), tấn công chéo User B hủy đơn User A qua API Admin (`ORDER-EXT-05`), và hậu kiểm persistence trong CSDL (`ORDER-EXT-06`).
 - **Execute & Bugs (40 PASS / 5 FAIL — 2 Major Bugs):** Phát hiện thiếu kiểm tra `role === 'admin'` (`SEC-03` / FR-12) khiến User B hủy được đơn của User A (`BUG-11`), và lỗi nghiêm trọng **AI bỏ sót 100%**: cho phép chuyển từ Final State **`canceled → delivered`** (`BUG-12`, làm sai lệch doanh thu Dashboard FR-13).
-
----
 
 ## 3. Postman Features Used & Execution Evidence
 
@@ -83,8 +78,6 @@ Toàn bộ bộ test sử dụng đầy đủ các tính năng Postman + Newman 
 
 ![Postman Mock Server](screenshots/postman_mock_server.png)
 
----
-
 ## 4. Bug Report Summary (12 Genuine Bugs)
 
 Chi tiết đầy đủ các bước tái hiện, kết quả kỳ vọng/thực tế và ảnh minh chứng được trình bày tại **`hw06/Bug_Report.md`** và đăng trên trang GitHub Issues: https://github.com/chubedan4605/HW6_API_Testing/issues.
@@ -104,9 +97,7 @@ Chi tiết đầy đủ các bước tái hiện, kết quả kỳ vọng/thực
 | `BUG-11` | `PUT /api/admin/orders/:id/status` | Critical | Một phần | [#11](https://github.com/chubedan4605/HW6_API_Testing/issues/11) | Thiếu check `role === 'admin'` (`SEC-03`), User B hủy được đơn User A |
 | `BUG-12` | `PUT /api/admin/orders/:id/status` | Critical | **Có** | [#12](https://github.com/chubedan4605/HW6_API_Testing/issues/12) | Cho phép chuyển Final State `canceled → delivered` (vi phạm FR-10 & FR-13) |
 
-![Trang GitHub Issues — 12 Genuine Bugs](screenshots/issues/github_issues_page.jpg)
-
----
+![Trang GitHub Issues — 12 Genuine Bugs](screenshots/issues/github_issues_page.png)
 
 ## 5. CI/CD Integration Summary
 
@@ -119,8 +110,6 @@ Pipeline GitHub Actions (`.github/workflows/api-tests.yml`) tự động dựng 
 
 ![CI/CD Run 2 Fail 1 Case](screenshots/ci_fail.png)
 
----
-
 ## 6. Agent Skill (AI-Driven API Test Generator — G9.5) & OpenAPI Conversion
 
 - **Thiết kế 5 giai đoạn (`hw06/agent_skill/pseudocode.md`):** Kết hợp *Spec/Rule Parser* + *4-Branch Generator* (vét cạn ma trận trạng thái Cartesian `S × S` để chống lỗi AI bỏ sót `canceled → delivered`) + *Automated Pre-Audit & State Isolation* + *Human-in-the-Loop Audit/Extend Gate* + *Postman/Excel/Newman Exporter*.
@@ -131,13 +120,9 @@ Pipeline GitHub Actions (`.github/workflows/api-tests.yml`) tự động dựng 
 
 ![AI-Driven API Test Generator Architecture](agent_skill/test_generator_diagram.png)
 
----
-
 ## 7. AI Critique (Mandatory — 200–300 words)
 
 Trong quá trình dùng AI sinh 116 test case cho ba API của EShop, AI tăng tốc tốt bước phân hoạch đầu vào nhưng vẫn mắc nhiều sai sót, thiên lệch và thiếu hụt quan trọng. Về sai sót và thiếu đầy đủ, AI tự suy đoán ngoài đặc tả (cho rằng email viết hoa luôn đăng nhập thành công hoặc hết 30 giây khóa thì bộ đếm tự đặt lại dù vẫn nhập sai), sinh trùng test case (`ORDER-DP-01` và `ORDER-ST-01`), gộp hai đầu vào trái kỳ vọng vào một trường hợp (`COUPON-SEC-07`), và thiếu bước cô lập dữ liệu như dùng chung `test@eshop.com` hay giả định sẵn đơn hàng trong CSDL seed vốn trống. Nghiêm trọng hơn, AI bỏ sót các lỗi thực tế về bảo mật và trạng thái: không kiểm tra chuyển đổi chéo giữa hai trạng thái kết thúc `canceled → delivered` (`BUG-12`), thiếu kiểm tra hạn `exp` của JWT (`BUG-04`), không thử giảm cố định vượt tổng đơn gây tiền âm (`BUG-10`), và chưa khai thác `user_id` ảo `999999` để vượt giới hạn lượt dùng (`BUG-09`). Nguyên nhân là AI thiên về chọn mẫu đại diện và kiểm thử đơn lỗi thay vì vét cạn ma trận trạng thái 5×5, bám sát prompt mà thiếu tư duy tấn công chủ động, đồng thời không tự xác minh bối cảnh dữ liệu hay biên thời gian thực. Nguyên tắc cốt lõi rút ra là không coi AI như hộp đen: cần dẫn dắt theo từng kỹ thuật, dùng kiểm tra vét cạn cho state machine và biên, rồi tự rà soát, mở rộng và kiểm chứng bằng thực thi thực tế.
-
----
 
 ## 8. AI Audit Report Appendix
 

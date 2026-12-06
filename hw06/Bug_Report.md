@@ -1,5 +1,6 @@
 # Bug Report — HW06 API Testing (EShop SUT)
 
+- **Student Name:** Nguyễn Lê Quang Kan
 - **Student ID:** `23120279`
 - **Public GitHub Issues Page:** https://github.com/chubedan4605/HW6_API_Testing/issues
 - **SUT Tested:** `http://localhost:3000` (EShop Backend API, unpatched original code)
@@ -7,7 +8,7 @@
 
 ## Tổng quan Bug phát hiện (12 Genuine Bugs)
 
-![Trang GitHub Issues — 12 Genuine Bugs](screenshots/issues/github_issues_page.jpg)
+![Trang GitHub Issues — 12 Genuine Bugs](screenshots/issues/github_issues_page.png)
 
 | Bug ID | API | Severity | AI Missed? | Tóm tắt lỗi | Test Case phát hiện | GitHub Issue |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- |

@@ -1,5 +1,6 @@
 # HW06 – API Testing Submission README
 
+- **Student Name:** Nguyễn Lê Quang Kan
 - **Student ID:** `23120279`
 - **Public GitHub Repository:** https://github.com/chubedan4605/HW6_API_Testing
 - **GitHub Issues (Bugs):** https://github.com/chubedan4605/HW6_API_Testing/issues
@@ -16,10 +17,8 @@
 | 1 | API 1 — `POST /api/login` (FR-02): full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 |
 | 2 | API 2 — `POST /api/apply-coupon` (FR-09): full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 |
 | 3 | API 3 — `PUT /api/admin/orders/:id/status` (FR-18/FR-10): full pipeline (generate + audit + extend + execute + bugs) | 30 | 29 |
-| 4 | Agent Skills (AI-driven test generator: self-drawn diagram + pseudocode + reusable SKILL.md) | 10 | 10 |
+| 4 | Agent Skills (AI-driven test generator: architecture diagram + pseudocode + reusable SKILL.md) | 10 | 10 |
 | | **Total** | **100** | **95** |
-
-*(Sinh viên có thể điều chỉnh lại điểm tự đánh giá trong bảng trên và khớp với tên file `.zip` `23120279_HW06_AI_API_<Grade>.zip` trước khi nộp.)*
 
 ---
 
@@ -29,7 +28,7 @@
 | :--- | :---: | :---: | :---: | :---: |
 | **Number of APIs** | 1 (Pool A — FR-02) | 1 (Pool B — FR-09) | 1 (Pool C — FR-18/FR-10) | **3** |
 | **Test Cases Generated (AI)** | 39 | 38 | 39 | **116** |
-| **Audit: VALID / INCOMPLETE / INVALID** | 24 / 13 / 2 | 26 / 10 / 2 | 22 / 16 / 1 | **72 / 39 / 5** |
+| **Audit: VALID / INCOMPLETE / INVALID** | 24 / 13 / 2 | 26 / 10 / 2 | 21 / 17 / 1 | **71 / 40 / 5** |
 | **Test Cases Added (Manual Extend)** | 6 | 6 | 6 | **18** |
 | **Total Test Cases Executed (Newman)** | 45 | 44 | 45 | **134** |
 | **Passed** | 24 | 24 | 40 | **88** |
@@ -49,6 +48,6 @@
 - `git_commit_log.txt` — Full Git commit history
 - `postman/` — Postman collections (`.json`), environments (`.json`), Data-Driven CSV (`data/coupon_bva_data.csv`)
 - `reports/` — Newman HTML reports (`newman_report.html`, `newman_datadriven_report.html`)
-- `agent_skill/` — Self-drawn diagram (`test_generator_diagram.png`), `pseudocode.md`, `test_generator_pseudocode.py`, reusable `SKILL.md`
+- `agent_skill/` — Architecture diagram (`test_generator_diagram.png`), `pseudocode.md`, `test_generator_pseudocode.py`, reusable `SKILL.md`
 - `openapi/` — Converted OpenAPI 3.0.3 spec (`eshop_openapi.yaml`) + audit (`openapi_audit.md`)
 - `screenshots/` — Postman Console (`X-Student-Id: 23120279`), Data-Driven Runner, Mock Server, CI Pass/Fail, and GitHub Issues screenshots

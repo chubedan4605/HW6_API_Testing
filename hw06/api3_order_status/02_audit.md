@@ -1,14 +1,14 @@
 # API 3: `PUT /api/admin/orders/:id/status` (FR-18 + FR-10) — Human Audit Report
 
 - **Reviewed file:** `hw06/api3_order_status/01_ai_generated.md` (39 AI-generated test cases)
-- **Reviewer:** Student `23120279` *(bản nháp — sinh viên rà soát và chỉnh sửa trước khi commit)*
+- **Reviewer:** Nguyễn Lê Quang Kan (`23120279`)
 
 ## Tóm tắt kết quả Audit
 
 | Audit Label | Số lượng | Tỷ lệ |
 | :--- | :---: | :---: |
-| `VALID` | 22 | 56.4% |
-| `INCOMPLETE` | 16 | 41.0% |
+| `VALID` | 21 | 53.8% |
+| `INCOMPLETE` | 17 | 43.6% |
 | `INVALID` | 1 | 2.6% |
 | **Tổng cộng** | **39** | **100%** |
 

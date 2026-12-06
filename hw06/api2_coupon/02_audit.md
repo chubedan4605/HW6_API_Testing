@@ -1,7 +1,7 @@
 # API 2: `POST /api/apply-coupon` (FR-09) — Human Audit Report
 
 - **Reviewed file:** `hw06/api2_coupon/01_ai_generated.md` (38 AI-generated test cases)
-- **Reviewer:** Student `23120279` *(bản nháp — sinh viên rà soát và chỉnh sửa trước khi commit)*
+- **Reviewer:** Nguyễn Lê Quang Kan (`23120279`)
 
 ## Tóm tắt kết quả Audit
 

@@ -263,6 +263,8 @@ def main():
     for cell in ws_sum[5]:
         cell.font = Font(bold=True)
     style_sheet(ws_sum, [44, 14, 14, 18, 14, 15, 12, 12, 12, 12])
+    ws_sum["A7"] = "Student: Nguyễn Lê Quang Kan — MSSV: 23120279"
+    ws_sum["A7"].font = Font(italic=True, color="1F4E78")
 
     assert total_tcs == 134, f"Expected 134 total TCs in Excel, got {total_tcs}"
     wb.save(EXCEL_PATH)

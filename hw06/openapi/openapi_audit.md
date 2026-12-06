@@ -2,7 +2,7 @@
 
 - **Audited File:** `hw06/openapi/eshop_openapi.yaml`
 - **Source Files:** `api_specification.md` + `README.md` (FR-01–FR-19, `SEC-01`–`SEC-07`)
-- **Reviewer:** Student `23120279`
+- **Reviewer:** Nguyễn Lê Quang Kan (`23120279`)
 
 ## Các điểm phát hiện và chỉnh sửa khi Audit bản chuyển đổi OpenAPI
 

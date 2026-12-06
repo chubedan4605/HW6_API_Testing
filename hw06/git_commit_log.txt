@@ -1,42 +1,43 @@
-commit 4f5a1808c2eaf11fd7a157ea69b184577e015af7 (HEAD -> main, origin/main, origin/HEAD)
+commit c908041a75b1004743ed6ca330bed0512059f674 (HEAD -> main, origin/main, origin/HEAD)
 Author: Quang Kan <minpro111@gmail.com>
 Date:   2026-12-07 03:04:36 +0700
 
     docs(hw06): finalize diagram, bug evidence screenshots, openapi, reports, and PDFs
 
- .gitignore                                    |   2 +
- hw06/AI_Audit_Report.md                       |  26 +-
- hw06/AI_Audit_and_Critique_23120279.pdf       | Bin 0 -> 353333 bytes
- hw06/AI_Critique.md                           |   3 +
- hw06/Bug_Report.md                            |  60 ++-
- hw06/CICD_Report.md                           |  40 ++
- hw06/HW06_Main_Report_23120279.md             | 142 ++++++
- hw06/HW06_Main_Report_23120279.pdf            | Bin 0 -> 855265 bytes
- hw06/README.md                                |  54 +++
- hw06/agent_skill/SKILL.md                     |  42 ++
- hw06/agent_skill/pseudocode.md                |  94 ++++
- hw06/agent_skill/test_generator_diagram.png   | Bin 0 -> 64214 bytes
- hw06/agent_skill/test_generator_pseudocode.py | 192 ++++++++
- hw06/git_commit_log.txt                       | 263 +++++++++++
- hw06/openapi/eshop_openapi.yaml               | 623 ++++++++++++++++++++++++++
- hw06/openapi/openapi_audit.md                 |  16 +
- hw06/screenshots/ci_fail.png                  | Bin 0 -> 124731 bytes
- hw06/screenshots/ci_pass.png                  | Bin 0 -> 106218 bytes
- hw06/screenshots/issues/bug01_evidence.png    | Bin 0 -> 58406 bytes
- hw06/screenshots/issues/bug02_evidence.png    | Bin 0 -> 58225 bytes
- hw06/screenshots/issues/bug03_evidence.png    | Bin 0 -> 82857 bytes
- hw06/screenshots/issues/bug04_evidence.png    | Bin 0 -> 41871 bytes
- hw06/screenshots/issues/bug05_evidence.png    | Bin 0 -> 123764 bytes
- hw06/screenshots/issues/bug06_evidence.png    | Bin 0 -> 59593 bytes
- hw06/screenshots/issues/bug07_evidence.png    | Bin 0 -> 65240 bytes
- hw06/screenshots/issues/bug08_evidence.png    | Bin 0 -> 60302 bytes
- hw06/screenshots/issues/bug09_evidence.png    | Bin 0 -> 89121 bytes
- hw06/screenshots/issues/bug10_evidence.png    | Bin 0 -> 62571 bytes
- hw06/screenshots/issues/bug11_evidence.png    | Bin 0 -> 58048 bytes
- hw06/screenshots/issues/bug12_evidence.png    | Bin 0 -> 34857 bytes
- hw06/scripts/export_pdfs_and_zip.py           | 299 ++++++++++++
- hw06/scripts/render_bug_screenshots.py        | 159 +++++++
- 32 files changed, 1978 insertions(+), 37 deletions(-)
+ .gitignore                                     |   2 +
+ hw06/AI_Audit_Report.md                        |  26 +-
+ hw06/AI_Audit_and_Critique_23120279.pdf        | Bin 0 -> 353333 bytes
+ hw06/AI_Critique.md                            |   3 +
+ hw06/Bug_Report.md                             |  62 ++-
+ hw06/CICD_Report.md                            |  40 ++
+ hw06/HW06_Main_Report_23120279.md              | 144 ++++++
+ hw06/HW06_Main_Report_23120279.pdf             | Bin 0 -> 957834 bytes
+ hw06/README.md                                 |  54 +++
+ hw06/agent_skill/SKILL.md                      |  42 ++
+ hw06/agent_skill/pseudocode.md                 |  94 ++++
+ hw06/agent_skill/test_generator_diagram.png    | Bin 0 -> 64214 bytes
+ hw06/agent_skill/test_generator_pseudocode.py  | 192 ++++++++
+ hw06/git_commit_log.txt                        | 261 +++++++++++
+ hw06/openapi/eshop_openapi.yaml                | 623 +++++++++++++++++++++++++
+ hw06/openapi/openapi_audit.md                  |  16 +
+ hw06/screenshots/ci_fail.png                   | Bin 0 -> 124731 bytes
+ hw06/screenshots/ci_pass.png                   | Bin 0 -> 106218 bytes
+ hw06/screenshots/issues/bug01_evidence.png     | Bin 0 -> 58406 bytes
+ hw06/screenshots/issues/bug02_evidence.png     | Bin 0 -> 58225 bytes
+ hw06/screenshots/issues/bug03_evidence.png     | Bin 0 -> 82857 bytes
+ hw06/screenshots/issues/bug04_evidence.png     | Bin 0 -> 41871 bytes
+ hw06/screenshots/issues/bug05_evidence.png     | Bin 0 -> 123764 bytes
+ hw06/screenshots/issues/bug06_evidence.png     | Bin 0 -> 59593 bytes
+ hw06/screenshots/issues/bug07_evidence.png     | Bin 0 -> 65240 bytes
+ hw06/screenshots/issues/bug08_evidence.png     | Bin 0 -> 60302 bytes
+ hw06/screenshots/issues/bug09_evidence.png     | Bin 0 -> 89121 bytes
+ hw06/screenshots/issues/bug10_evidence.png     | Bin 0 -> 62571 bytes
+ hw06/screenshots/issues/bug11_evidence.png     | Bin 0 -> 58048 bytes
+ hw06/screenshots/issues/bug12_evidence.png     | Bin 0 -> 34857 bytes
+ hw06/screenshots/issues/github_issues_page.jpg | Bin 0 -> 101536 bytes
+ hw06/scripts/export_pdfs_and_zip.py            | 299 ++++++++++++
+ hw06/scripts/render_bug_screenshots.py         | 159 +++++++
+ 33 files changed, 1980 insertions(+), 37 deletions(-)
 
 commit 2bc12960542c8ee3c2b4cb872fec9621c50fbf72
 Author: Quang Kan <minpro111@gmail.com>

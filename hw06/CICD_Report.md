@@ -1,5 +1,6 @@
 # CI/CD Integration Report — HW06 API Testing
 
+- **Student Name:** Nguyễn Lê Quang Kan
 - **Student ID:** `23120279`
 - **Public GitHub Repository:** https://github.com/chubedan4605/HW6_API_Testing
 - **Workflow File:** `.github/workflows/api-tests.yml`
