@@ -109,3 +109,52 @@
 - **Prompt:**
   > Hoàn tất bước sinh test case cho POST /api/apply-coupon: hãy thiết kế 6 test case Schema & Calculation Validation để kiểm tra Content-Type: application/json, cấu trúc JSON đầy đủ cho phản hồi 200 OK (success, coupon_id, discount_amount, final_amount, message), xác minh chính xác công thức toán học cho loại percent (SAVE10 giảm 10% trên 500000 → discount_amount = 50000, final_amount = 450000), xác minh công thức cho loại fixed (BIGBUY giảm 50000 trên 500000 → final_amount = 450000), ràng buộc toán học 0 <= discount_amount <= total_amount và final_amount === total_amount - discount_amount, cùng schema lỗi 400 và 404 (error). Xuất theo cùng định dạng bảng.
 - **AI Output:** Generated 6 schema & formula validation test cases (`COUPON-SCH-01` to `COUPON-SCH-06`, total 38 AI-generated test cases in `hw06/api2_coupon/01_ai_generated.md`), plus prepared draft Human Audit (`hw06/api2_coupon/02_audit.md`: 26 VALID, 10 INCOMPLETE, 2 INVALID) and 6 manual Extend test cases (`hw06/api2_coupon/03_extend.md`: `COUPON-EXT-01` to `COUPON-EXT-06`) per agreed workflow.
+
+### Interaction 13 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.1: Domain Partitions (EP & BVA)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Dựa trên đặc tả PUT /api/admin/orders/:id/status trong api_specification.md và mục FR-10, FR-18 trong README.md, hãy áp dụng EP và BVA để thiết kế 11 test case kiểm thử tham số path :id và request body status: id hợp lệ với chuyển đổi đúng, id không tồn tại (999999), id = 0, id âm (-1), id là chuỗi ký tự (abc), status không thuộc danh sách 5 trạng thái hợp lệ ("processing"), status viết hoa ("CONFIRMED"), status rỗng (""), thiếu trường status, status là null hoặc sai kiểu (123), và body rỗng {}. Xuất bảng gồm: TC_ID, Category, Technique, Precondition / State, Action / Request Body, Expected Status, Expected Result.
+- **AI Output:** Generated 11 domain partition test cases (`ORDER-DP-01` to `ORDER-DP-11`) covering `:id` boundaries (valid, non-existent, 0, negative, string) and `status` validation (invalid enum, uppercase, empty, missing, null/number, empty body). Saved to `hw06/api3_order_status/01_ai_generated.md` (Section 3.1).
+
+### Interaction 14 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.2: State Transitions (FR-10)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với PUT /api/admin/orders/:id/status theo sơ đồ Order State Machine ở mục FR-10 trong README.md (pending → confirmed → shipping → delivered, hủy từ pending/confirmed sang canceled, trạng thái kết thúc delivered và canceled), hãy thiết kế 15 test case State Transition gồm: 5 chuyển đổi hợp lệ (pending→confirmed, pending→canceled, confirmed→shipping, confirmed→canceled, shipping→delivered) và 10 chuyển đổi không hợp lệ đại diện (nhảy cóc pending→shipping, pending→delivered, confirmed→delivered; đi lùi confirmed→pending, shipping→confirmed, shipping→pending; tự lặp pending→pending; thoát khỏi Final State delivered→shipping, delivered→pending, canceled→confirmed). Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 15 state transition test cases (`ORDER-ST-01` to `ORDER-ST-15`) covering all 5 valid FR-10 transitions and 10 representative invalid transitions (skipping states, backward transitions, self-loop, and exiting final states). Appended to `hw06/api3_order_status/01_ai_generated.md` (Section 3.2).
+
+### Interaction 15 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.3: Security (`SEC-02`, `SEC-03`, `SEC-05`)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với PUT /api/admin/orders/:id/status dựa trên FR-12, FR-18 và bảng SEC-01–SEC-07 trong README.md, hãy thiết kế 8 test case bảo mật gồm: gọi API không có JWT Token (SEC-02), JWT sai chữ ký/hết hạn (SEC-02), tài khoản User thường (role = "user") gọi API Admin để leo thang đặc quyền (SEC-03 & FR-12), SQL Injection trong path :id (SEC-05), SQL Injection trong body status (SEC-05), sai HTTP method (POST hoặc DELETE /api/admin/orders/:id/status), sai Content-Type: text/plain, và malformed JSON payload. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 8 security test cases (`ORDER-SEC-01` to `ORDER-SEC-08`) covering missing/invalid JWT, role escalation by regular user (`SEC-03`), SQLi in `:id` and `status`, HTTP method tampering, wrong Content-Type, and malformed JSON. Appended to `hw06/api3_order_status/01_ai_generated.md` (Section 3.3).
+
+### Interaction 16 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.4 Schema & Draft Audit/Extend
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Hoàn tất bước sinh test case cho PUT /api/admin/orders/:id/status: hãy thiết kế 5 test case Schema Validation để kiểm tra Content-Type: application/json, cấu trúc và kiểu dữ liệu JSON response cho các phản hồi 200 OK (message), 400 Bad Request (error khi chuyển trạng thái sai), 401 Unauthorized (error), 403 Forbidden (error), và 404 Not Found (error khi đơn hàng không tồn tại), đảm bảo không rò rỉ stack trace hay thông tin nội bộ. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 5 schema validation test cases (`ORDER-SCH-01` to `ORDER-SCH-05`, total 39 AI-generated test cases in `hw06/api3_order_status/01_ai_generated.md`), plus prepared draft Human Audit (`hw06/api3_order_status/02_audit.md`: 22 VALID, 16 INCOMPLETE — notably catching that seeded DB has no pre-existing orders — and 1 INVALID duplicate) and 6 manual Extend test cases (`hw06/api3_order_status/03_extend.md`: `ORDER-EXT-01` to `ORDER-EXT-06`, including the critical cross-final-state `canceled → delivered` transition).
+
+### Interaction 14 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.2: State Transitions (FR-10)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với PUT /api/admin/orders/:id/status theo sơ đồ Order State Machine ở mục FR-10 trong README.md (pending → confirmed → shipping → delivered, hủy từ pending/confirmed sang canceled, trạng thái kết thúc delivered và canceled), hãy thiết kế 15 test case State Transition gồm: 5 chuyển đổi hợp lệ (pending→confirmed, pending→canceled, confirmed→shipping, confirmed→canceled, shipping→delivered) và 10 chuyển đổi không hợp lệ đại diện (nhảy cóc pending→shipping, pending→delivered, confirmed→delivered; đi lùi confirmed→pending, shipping→confirmed, shipping→pending; tự lặp pending→pending; thoát khỏi Final State delivered→shipping, delivered→pending, canceled→confirmed). Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 15 state transition test cases (`ORDER-ST-01` to `ORDER-ST-15`) covering all 5 valid FR-10 transitions and 10 representative invalid transitions (skipping states, backward transitions, self-loop, and exiting final states). Appended to `hw06/api3_order_status/01_ai_generated.md` (Section 3.2).
+
+### Interaction 15 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.3: Security (`SEC-02`, `SEC-03`, `SEC-05`)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với PUT /api/admin/orders/:id/status dựa trên FR-12, FR-18 và bảng SEC-01–SEC-07 trong README.md, hãy thiết kế 8 test case bảo mật gồm: gọi API không có JWT Token (SEC-02), JWT sai chữ ký/hết hạn (SEC-02), tài khoản User thường (role = "user") gọi API Admin để leo thang đặc quyền (SEC-03 & FR-12), SQL Injection trong path :id (SEC-05), SQL Injection trong body status (SEC-05), sai HTTP method (POST hoặc DELETE /api/admin/orders/:id/status), sai Content-Type: text/plain, và malformed JSON payload. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 8 security test cases (`ORDER-SEC-01` to `ORDER-SEC-08`) covering missing/invalid JWT, role escalation by regular user (`SEC-03`), SQLi in `:id` and `status`, HTTP method tampering, wrong Content-Type, and malformed JSON. Appended to `hw06/api3_order_status/01_ai_generated.md` (Section 3.3).
+
+### Interaction 16 — API 3 (`PUT /api/admin/orders/:id/status`) Step 3.4 Schema & Draft Audit/Extend
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:37 (GMT+7)
+- **Prompt:**
+  > Hoàn tất bước sinh test case cho PUT /api/admin/orders/:id/status: hãy thiết kế 5 test case Schema Validation để kiểm tra Content-Type: application/json, cấu trúc và kiểu dữ liệu JSON response cho các phản hồi 200 OK (message), 400 Bad Request (error khi chuyển trạng thái sai), 401 Unauthorized (error), 403 Forbidden (error), và 404 Not Found (error khi đơn hàng không tồn tại), đảm bảo không rò rỉ stack trace hay thông tin nội bộ. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 5 schema validation test cases (`ORDER-SCH-01` to `ORDER-SCH-05`, total 39 AI-generated test cases in `hw06/api3_order_status/01_ai_generated.md`), plus prepared draft Human Audit (`hw06/api3_order_status/02_audit.md`: 22 VALID, 16 INCOMPLETE — notably catching that seeded DB has no pre-existing orders — and 1 INVALID duplicate) and 6 manual Extend test cases (`hw06/api3_order_status/03_extend.md`: `ORDER-EXT-01` to `ORDER-EXT-06`, including the critical cross-final-state `canceled → delivered` transition).
