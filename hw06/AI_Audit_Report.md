@@ -61,3 +61,9 @@
 - **Prompt:**
   > Hoàn tất bước sinh test case cho POST /api/login: hãy thiết kế 6 test case Schema Validation để kiểm tra chính xác định dạng JSON response, Content-Type: application/json, kiểu dữ liệu và các trường bắt buộc cho phản hồi 200 OK (message, token, user gồm id, name, email, role — không chứa trường nhạy cảm như password, reset_token), phản hồi 401 Unauthorized (error), phản hồi 403 Forbidden (error), và kiểm tra cấu trúc JWT 3 phần (header.payload.signature) có payload chứa id và role. Xuất theo cùng định dạng bảng.
 - **AI Output:** Generated 6 schema validation test cases (`LOGIN-SCH-01` to `LOGIN-SCH-06`) covering `200 OK` top-level & nested `user` types, forbidden sensitive fields, JWT 3-part structure & claims, and `401`/`403` error schemas. Appended to `hw06/api1_login/01_ai_generated.md` (Section 1.4, total 39 AI-generated test cases for API 1).
+
+### Interaction 08 — API 1 (`POST /api/login`) Step 2 & 3 Draft: Audit & Extend
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-06 23:59 (GMT+7)
+- **Prompt:** `ập sẵn bản nháp bảng Audit 39 TC + 6 TC Extend để bạn rà soát và chỉnh sửa theo ý bạn?`
+- **AI Output:** Created draft human-audit review (`hw06/api1_login/02_audit.md`: 24 VALID, 13 INCOMPLETE, 2 INVALID with corrections) and 6 extended test cases (`hw06/api1_login/03_extend.md`: `LOGIN-EXT-01` to `LOGIN-EXT-06` covering exact `+1` increment, 31s lockout boundary, multi-switch counter reset, JWT `exp`, JWT `alg:none`, and password case-sensitivity/admin sensitive data exposure) for student review and editing.
