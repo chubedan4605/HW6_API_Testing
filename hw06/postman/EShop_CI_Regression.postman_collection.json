@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "EShop_HW06_23120279_CI_Regression",
-    "description": "CI/CD Newman regression suite for GitHub Actions. Mode: ALL-PASSING-BASELINE",
+    "description": "CI/CD Newman regression suite for GitHub Actions. Mode: FAILING-BUG-DEMO (enables BUG-12 / ORDER-EXT-01)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "event": [
@@ -965,6 +965,55 @@
             "exec": [
               "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
               "pm.test(\"Response JSON has non-empty error string\", () => { const d = pm.response.json(); pm.expect(d.error).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "[ORDER-EXT-01] Cross-Final-State: canceled -> delivered MUST be rejected (400, BUG-12)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/orders/{{ci_ord_cancel}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "{{ci_ord_cancel}}",
+            "status"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"delivered\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Per FR-10, canceled is a FINAL state; canceled -> delivered MUST return 400\", () => pm.response.to.have.status(400));"
             ]
           }
         }
