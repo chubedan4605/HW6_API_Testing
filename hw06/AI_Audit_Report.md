@@ -67,3 +67,45 @@
 - **Date & Time:** 2026-12-06 23:59 (GMT+7)
 - **Prompt:** `ập sẵn bản nháp bảng Audit 39 TC + 6 TC Extend để bạn rà soát và chỉnh sửa theo ý bạn?`
 - **AI Output:** Created draft human-audit review (`hw06/api1_login/02_audit.md`: 24 VALID, 13 INCOMPLETE, 2 INVALID with corrections) and 6 extended test cases (`hw06/api1_login/03_extend.md`: `LOGIN-EXT-01` to `LOGIN-EXT-06` covering exact `+1` increment, 31s lockout boundary, multi-switch counter reset, JWT `exp`, JWT `alg:none`, and password case-sensitivity/admin sensitive data exposure) for student review and editing.
+
+### Interaction 09 — API 2 (`POST /api/apply-coupon`) Step 2.1: Domain Partitions (EP, BVA & Decision Table)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:25 (GMT+7)
+- **Prompt:**
+  > Dựa trên đặc tả POST /api/apply-coupon trong api_specification.md và mục FR-09 (5 điều kiện C1–C5, công thức percent/fixed và 4 mã mẫu SAVE10, BIGBUY, VIP100, EXPIRED) trong README.md, hãy áp dụng EP, BVA và Decision Table để thiết kế 14 test case cho các tham số code, total_amount, user_id và request body: áp dụng thành công cho từng loại percent và fixed, kiểm tra biên ngưỡng min_order_amount (299999, 300000, 300001 với SAVE10 và 499999, 500000, 500001 với BIGBUY), mã không tồn tại, mã rỗng/thiếu code, total_amount bằng 0 / âm / chuỗi / thiếu, và body rỗng {}. Xuất bảng gồm: TC_ID, Category, Technique, Precondition / State, Action / Request Body, Expected Status, Expected Result.
+- **AI Output:** Generated 14 black-box test cases (`COUPON-DP-01` to `COUPON-DP-14`) covering `percent` and `fixed` coupon application, exact BVA around `min_order_amount` for `SAVE10` and `BIGBUY`, non-existent/empty/missing `code`, zero/negative/wrong-type `total_amount`, and empty JSON body. Saved to `hw06/api2_coupon/01_ai_generated.md` (Section 2.1).
+
+### Interaction 10 — API 2 (`POST /api/apply-coupon`) Step 2.2: State Transitions & Usage Lifecycle
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:26 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với POST /api/apply-coupon theo FR-09 trong README.md, hãy thiết kế 8 test case State Transition cho vòng đời sử dụng mã giảm giá: mã SAVE10 (max_uses_per_user = 1) khi user chưa dùng (0 → hợp lệ) và sau khi đã dùng 1 lần (1 → từ chối vượt giới hạn), mã VIP100 (max_uses_per_user = 2) ở lần dùng thứ 1 (hợp lệ), lần dùng thứ 2 (hợp lệ) và lần dùng thứ 3 (từ chối), kiểm tra cô lập lượt dùng giữa User A (đã hết lượt) và User B (vẫn dùng được), mã đã hết hạn (EXPIRED), và mã bị xóa/vô hiệu hóa (is_active = 0). Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 8 state transition test cases (`COUPON-ST-01` to `COUPON-ST-08`) covering single-use (`SAVE10`), multi-use (`VIP100`), per-user usage isolation, expired coupon (`EXPIRED`), and deleted/deactivated coupon. Appended to `hw06/api2_coupon/01_ai_generated.md` (Section 2.2).
+
+### Interaction 11 — API 2 (`POST /api/apply-coupon`) Step 2.3: Security (`SEC-02`, `SEC-05`, IDOR & Abuse)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:26 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với POST /api/apply-coupon dựa trên api_specification.md, FR-09 (đặc biệt điều kiện C4) và SEC-01–SEC-07 trong README.md, hãy thiết kế 10 test case bảo mật gồm: gọi API không kèm JWT Token (vi phạm C4 & SEC-02), JWT sai chữ ký/hỏng định dạng, IDOR truyền user_id của user khác để né giới hạn max_uses_per_user, bỏ trống/null user_id để né kiểm tra C5, SQL Injection trong code (SEC-05), SQL Injection trong user_id, gửi total_amount âm hoặc lớn bất thường, sai HTTP method (GET /api/apply-coupon), sai Content-Type, và malformed JSON. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 10 security test cases (`COUPON-SEC-01` to `COUPON-SEC-10`) covering missing/invalid JWT (C4 & `SEC-02`), IDOR `user_id` spoofing & C5 bypass via omitted `user_id`, SQLi in `code`/`user_id`, numeric abuse, HTTP method tampering, wrong Content-Type, and malformed JSON. Appended to `hw06/api2_coupon/01_ai_generated.md` (Section 2.3).
+
+### Interaction 12 — API 2 (`POST /api/apply-coupon`) Step 2.4 Schema & Draft Audit/Extend
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:26 (GMT+7)
+- **Prompt:**
+  > Hoàn tất bước sinh test case cho POST /api/apply-coupon: hãy thiết kế 6 test case Schema & Calculation Validation để kiểm tra Content-Type: application/json, cấu trúc JSON đầy đủ cho phản hồi 200 OK (success, coupon_id, discount_amount, final_amount, message), xác minh chính xác công thức toán học cho loại percent (SAVE10 giảm 10% trên 500000 → discount_amount = 50000, final_amount = 450000), xác minh công thức cho loại fixed (BIGBUY giảm 50000 trên 500000 → final_amount = 450000), ràng buộc toán học 0 <= discount_amount <= total_amount và final_amount === total_amount - discount_amount, cùng schema lỗi 400 và 404 (error). Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 6 schema & formula validation test cases (`COUPON-SCH-01` to `COUPON-SCH-06`, total 38 AI-generated test cases in `hw06/api2_coupon/01_ai_generated.md`), plus prepared draft Human Audit (`hw06/api2_coupon/02_audit.md`: 26 VALID, 10 INCOMPLETE, 2 INVALID) and 6 manual Extend test cases (`hw06/api2_coupon/03_extend.md`: `COUPON-EXT-01` to `COUPON-EXT-06`) per agreed workflow.
+
+### Interaction 11 — API 2 (`POST /api/apply-coupon`) Step 2.3: Security (`SEC-02`, `SEC-05`, IDOR & Abuse)
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:26 (GMT+7)
+- **Prompt:**
+  > Tiếp tục với POST /api/apply-coupon dựa trên api_specification.md, FR-09 (đặc biệt điều kiện C4) và SEC-01–SEC-07 trong README.md, hãy thiết kế 10 test case bảo mật gồm: gọi API không kèm JWT Token (vi phạm C4 & SEC-02), JWT sai chữ ký/hỏng định dạng, IDOR truyền user_id của user khác để né giới hạn max_uses_per_user, bỏ trống/null user_id để né kiểm tra C5, SQL Injection trong code (SEC-05), SQL Injection trong user_id, gửi total_amount âm hoặc lớn bất thường, sai HTTP method (GET /api/apply-coupon), sai Content-Type, và malformed JSON. Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 10 security test cases (`COUPON-SEC-01` to `COUPON-SEC-10`) covering missing/invalid JWT (C4 & `SEC-02`), IDOR `user_id` spoofing & C5 bypass via omitted `user_id`, SQLi in `code`/`user_id`, numeric abuse, HTTP method tampering, wrong Content-Type, and malformed JSON. Appended to `hw06/api2_coupon/01_ai_generated.md` (Section 2.3).
+
+### Interaction 12 — API 2 (`POST /api/apply-coupon`) Step 2.4 Schema & Draft Audit/Extend
+- **AI Tool:** Antigravity (Gemini 4)
+- **Date & Time:** 2026-12-07 00:26 (GMT+7)
+- **Prompt:**
+  > Hoàn tất bước sinh test case cho POST /api/apply-coupon: hãy thiết kế 6 test case Schema & Calculation Validation để kiểm tra Content-Type: application/json, cấu trúc JSON đầy đủ cho phản hồi 200 OK (success, coupon_id, discount_amount, final_amount, message), xác minh chính xác công thức toán học cho loại percent (SAVE10 giảm 10% trên 500000 → discount_amount = 50000, final_amount = 450000), xác minh công thức cho loại fixed (BIGBUY giảm 50000 trên 500000 → final_amount = 450000), ràng buộc toán học 0 <= discount_amount <= total_amount và final_amount === total_amount - discount_amount, cùng schema lỗi 400 và 404 (error). Xuất theo cùng định dạng bảng.
+- **AI Output:** Generated 6 schema & formula validation test cases (`COUPON-SCH-01` to `COUPON-SCH-06`, total 38 AI-generated test cases in `hw06/api2_coupon/01_ai_generated.md`), plus prepared draft Human Audit (`hw06/api2_coupon/02_audit.md`: 26 VALID, 10 INCOMPLETE, 2 INVALID) and 6 manual Extend test cases (`hw06/api2_coupon/03_extend.md`: `COUPON-EXT-01` to `COUPON-EXT-06`) per agreed workflow.
